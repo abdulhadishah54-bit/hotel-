@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zaiqa Pakistani Restaurant</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Philosopher:wght@400;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --wood-dark: #2c1a0e;
+  --wood-mid:  #3d2410;
+  --wood-light:#5c3520;
+  --maroon:    #6b1a1a;
+  --maroon2:   #8b2020;
+  --gold:      #c9912a;
+  --gold2:     #e8b84b;
+  --cream:     #fdf5d8;
+  --cream2:    #f5e9b8;
+  --red-text:  #8b1a1a;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Philosopher', serif;
+  background: var(--wood-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── WOOD TEXTURE BG ── */
+.page-wrap {
+  min-height: 100vh;
+  background:
+    repeating-linear-gradient(92deg, transparent 0px, transparent 2px, rgba(0,0,0,0.04) 2px, rgba(0,0,0,0.04) 4px),
+    repeating-linear-gradient(180deg, transparent 0px, transparent 8px, rgba(255,255,255,0.012) 8px, rgba(255,255,255,0.012) 9px),
+    linear-gradient(160deg, #4a2c12 0%, #2c1a0e 30%, #3d2410 55%, #2a1508 75%, #3a2010 100%);
+  padding: 0 0 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* wood grain lines */
+.page-wrap::before {
+  content:'';
+  position:absolute; inset:0;
+  background:
+    repeating-linear-gradient(175deg,
+      transparent 0px, transparent 18px,
+      rgba(0,0,0,0.08) 18px, rgba(0,0,0,0.08) 19px,
+      transparent 19px, transparent 40px,
+      rgba(255,255,255,0.025) 40px, rgba(255,255,255,0.025) 41px
+    );
+  pointer-events:none;
+}
+
+/* ── HEADER ── */
+.header {
+  background: linear-gradient(135deg, var(--maroon) 0%, #4a0f0f 50%, var(--maroon) 100%);
+  padding: 18px 24px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  position: relative;
+  border-bottom: 3px solid var(--gold);
+  border-top: 3px solid var(--gold);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+}
+.header::before, .header::after {
+  content:'';
+  position:absolute; top:0; bottom:0; width:6px;
+  background: linear-gradient(180deg, var(--gold2), var(--gold), var(--gold2));
+}
+.header::before { left:0; }
+.header::after  { right:0; }
+
+.logo-circle {
+  width:60px; height:60px;
+  border-radius:50%;
+  background: linear-gradient(135deg, #fff8e0, #f0d070);
+  border:3px solid var(--gold);
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+  box-shadow: 0 0 15px rgba(200,145,42,0.5);
+  font-size:28px;
+}
+
+.header-text { text-align:center; }
+.header-text .arabic {
+  font-size:15px; color:rgba(255,255,255,0.7);
+  letter-spacing:2px; margin-bottom:2px;
+}
+.header-text h1 {
+  font-family:'Cinzel',serif;
+  font-size:clamp(22px,5.5vw,34px);
+  font-weight:900;
+  color:var(--gold2);
+  letter-spacing:4px;
+  text-shadow:0 0 20px rgba(232,184,75,0.5), 1px 1px 0 rgba(0,0,0,0.6);
+  line-height:1;
+}
+.header-text .sub {
+  font-size:11px; color:rgba(255,255,255,0.6);
+  letter-spacing:3px; text-transform:uppercase; margin-top:3px;
+}
+
+.chef-icon { font-size:50px; flex-shrink:0; filter:drop-shadow(0 2px 8px rgba(0,0,0,0.5)); }
+
+/* ── SPECIALS STRIP ── */
+.specials-strip {
+  background: linear-gradient(90deg,transparent,rgba(201,145,42,0.15),transparent);
+  border-bottom: 1px solid rgba(201,145,42,0.3);
+  overflow:hidden; padding:8px 0;
+  position:relative; z-index:2;
+}
+.specials-inner {
+  display:flex; gap:0; white-space:nowrap;
+  animation: marquee 20s linear infinite;
+}
+.specials-inner span {
+  display:inline-block; padding:0 18px;
+  font-family:'Cinzel',serif; font-size:12px; font-weight:700;
+  color:var(--gold2); letter-spacing:2px;
+}
+.specials-inner .dot { color:var(--maroon2); }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ── TABS ── */
+.tabs {
+  display:flex;
+  background: rgba(0,0,0,0.5);
+  border-bottom:2px solid var(--gold);
+  position:sticky; top:0; z-index:100;
+}
+.tab-btn {
+  flex:1; padding:12px 6px;
+  background:transparent; border:none;
+  color:rgba(255,255,255,0.5);
+  font-family:'Cinzel',serif; font-size:11px; font-weight:700;
+  letter-spacing:1.5px; text-transform:uppercase;
+  cursor:pointer; transition:all 0.25s;
+  border-bottom:3px solid transparent;
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+}
+.tab-btn .emoji { font-size:18px; }
+.tab-btn.active { color:var(--gold2); border-bottom-color:var(--gold2); background:rgba(201,145,42,0.1); }
+
+/* ── MENU SECTION ── */
+.menu-section { display:none; padding:16px 12px 30px; position:relative; z-index:1; }
+.menu-section.active { display:block; }
+
+/* ── ORNATE FRAME (like image) ── */
+.menu-frame {
+  background: linear-gradient(160deg, var(--cream) 0%, var(--cream2) 50%, var(--cream) 100%);
+  border-radius: 12px;
+  position: relative;
+  padding: 6px;
+  box-shadow:
+    0 0 0 2px var(--gold),
+    0 0 0 5px var(--maroon),
+    0 0 0 7px var(--gold2),
+    0 6px 30px rgba(0,0,0,0.7);
+}
+/* ornate corner bumps */
+.menu-frame::before {
+  content:'';
+  position:absolute; inset:-1px;
+  border-radius:13px;
+  background:
+    radial-gradient(circle at 15px 15px, var(--gold2) 5px, transparent 5px),
+    radial-gradient(circle at calc(100% - 15px) 15px, var(--gold2) 5px, transparent 5px),
+    radial-gradient(circle at 15px calc(100% - 15px), var(--gold2) 5px, transparent 5px),
+    radial-gradient(circle at calc(100% - 15px) calc(100% - 15px), var(--gold2) 5px, transparent 5px);
+  pointer-events:none; z-index:10;
+}
+
+.menu-inner {
+  background: linear-gradient(170deg, #fefbee 0%, #f8ecb2 40%, #fdf5d8 70%, #f5e8a8 100%);
+  border-radius: 8px;
+  padding: 20px 18px 24px;
+  min-height: 300px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* watermark fork/spoon */
+.menu-inner::before {
+  content:'🍴';
+  position:absolute;
+  right:-10px; top:50%; transform:translateY(-50%) rotate(15deg);
+  font-size:120px; opacity:0.04;
+  pointer-events:none;
+}
+
+/* ── CATEGORY HEADER ── */
+.cat-header {
+  background: linear-gradient(135deg, var(--maroon) 0%, #5a1010 50%, var(--maroon) 100%);
+  border:2px solid var(--gold);
+  border-radius:6px;
+  text-align:center;
+  padding:7px 20px;
+  margin:18px auto 14px;
+  display:inline-block;
+  width:auto;
+  min-width:140px;
+  position:relative;
+  left:50%; transform:translateX(-50%);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+.cat-header h3 {
+  font-family:'Cinzel',serif;
+  font-size:14px; font-weight:900;
+  color:var(--cream);
+  letter-spacing:3px;
+  text-transform:uppercase;
+  text-shadow:0 1px 3px rgba(0,0,0,0.5);
+}
+
+/* ── MENU ITEM ROW ── */
+.item {
+  display:flex;
+  align-items:center;
+  padding:8px 0;
+  border-bottom:1px dashed rgba(139,26,26,0.2);
+  animation:fadeUp 0.35s ease both;
+}
+.item:last-child { border-bottom:none; }
+
+.item-name {
+  flex:1;
+  font-family:'Cinzel',serif;
+  font-size:clamp(13px,3.5vw,16px);
+  font-weight:700;
+  color:var(--red-text);
+  letter-spacing:0.5px;
+  line-height:1.3;
+}
+
+.item-dots {
+  flex:1;
+  height:1px;
+  margin:0 8px;
+  background: repeating-linear-gradient(90deg, var(--red-text) 0px, var(--red-text) 4px, transparent 4px, transparent 8px);
+  opacity:0.25;
+  min-width:20px;
+  max-width:60px;
+}
+
+.item-price {
+  font-family:'Cinzel',serif;
+  font-size:clamp(14px,4vw,18px);
+  font-weight:900;
+  color:var(--red-text);
+  white-space:nowrap;
+  letter-spacing:1px;
+  min-width:55px;
+  text-align:right;
+}
+
+/* ── FOOD PHOTO STRIPS (sides like image) ── */
+.photos-row {
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  margin:12px 0;
+  position:relative; z-index:2;
+}
+.photo-box {
+  width:62px; height:62px;
+  border-radius:8px;
+  border:2px solid var(--gold);
+  overflow:hidden;
+  box-shadow:0 3px 10px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,145,42,0.3);
+  flex-shrink:0;
+  font-size:34px;
+  display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(135deg,#2c1a0e,#4a2c12);
+  transform:rotate(-2deg);
+}
+.photo-box:nth-child(even) { transform:rotate(2deg); }
+.photo-box:nth-child(3) { transform:rotate(-1deg); }
+
+/* ── EDIT PANEL ── */
+.toggle-edit {
+  display:block; width:100%; margin:14px 0 0;
+  padding:11px;
+  background:transparent;
+  border:2px solid var(--gold);
+  color:var(--gold2);
+  border-radius:8px; font-size:12px; font-weight:700;
+  letter-spacing:1.5px; text-transform:uppercase;
+  cursor:pointer; font-family:'Cinzel',sans-serif;
+  transition:all 0.2s;
+}
+.toggle-edit:hover,.toggle-edit.on { background:var(--gold); color:var(--wood-dark); }
+
+.edit-panel {
+  background:rgba(0,0,0,0.7);
+  border:1px solid rgba(201,145,42,0.3);
+  border-radius:12px;
+  padding:16px; margin-top:12px;
+  color:#fff;
+}
+.edit-panel h3 { color:var(--gold2); font-family:'Cinzel',serif; font-size:15px; margin-bottom:12px; }
+.cat-label { font-size:10px; color:rgba(255,255,255,0.45); margin-bottom:3px; letter-spacing:1px; text-transform:uppercase; }
+.edit-cat-block { margin-bottom:14px; border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:10px; }
+.edit-cat-block input.cat-name-input {
+  background:rgba(255,255,255,0.06); border:1px solid rgba(201,145,42,0.35);
+  color:#e8b84b; padding:7px 10px; border-radius:6px; font-size:12px; width:100%; margin-bottom:8px;
+  font-family:'Cinzel',serif;
+}
+.edit-row { display:grid; grid-template-columns:1fr 65px auto; gap:6px; margin-bottom:6px; align-items:center; }
+.edit-row input {
+  background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12);
+  color:white; padding:8px 9px; border-radius:6px; font-size:13px;
+  font-family:'Philosopher',serif; width:100%;
+}
+.edit-row input::placeholder { color:rgba(255,255,255,0.3); }
+.edit-row input:focus { outline:none; border-color:var(--gold); }
+.btn-del { background:rgba(139,32,32,0.45); border:1px solid rgba(139,32,32,0.7); color:#ff8a80; padding:8px 10px; border-radius:6px; cursor:pointer; font-size:13px; }
+.btn-save { background:var(--gold2); border:none; color:var(--wood-dark); padding:11px 0; border-radius:8px; font-weight:700; font-size:13px; cursor:pointer; width:100%; margin-top:8px; letter-spacing:1px; text-transform:uppercase; font-family:'Cinzel',serif; }
+.btn-add { background:transparent; border:1px dashed rgba(201,145,42,0.4); color:var(--gold2); padding:8px 0; border-radius:7px; font-size:12px; cursor:pointer; width:100%; margin-top:4px; font-family:'Philosopher',serif; }
+
+/* AI */
+.desc-hint { font-size:10px; color:rgba(201,145,42,0.6); margin-bottom:6px; }
+.field-wrap { position:relative; }
+.ai-spinner { position:absolute; right:8px; top:50%; transform:translateY(-50%); width:14px; height:14px; border:2px solid rgba(201,145,42,0.3); border-top-color:var(--gold); border-radius:50%; animation:spin 0.7s linear infinite; display:none; }
+@keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}
+.ai-done { position:absolute; right:8px; top:50%; transform:translateY(-50%); color:#66bb6a; font-size:13px; display:none; }
+
+.no-items { text-align:center; color:#888; padding:24px; font-style:italic; font-size:13px; }
+
+.footer {
+  background:linear-gradient(135deg,var(--maroon),#4a0f0f,var(--maroon));
+  border-top:2px solid var(--gold);
+  color:rgba(255,255,255,0.6);
+  text-align:center; padding:18px 20px;
+  font-size:11px; letter-spacing:1px;
+  margin-top:16px;
+}
+.footer strong { color:var(--gold2); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo-circle">🍽️</div>
+  <div class="header-text">
+    <div class="arabic">مطعم ذائقة باكستان</div>
+    <h1>ZAIQA PAKISTANI</h1>
+    <div class="sub">Authentic · Halal · Fresh Daily</div>
+  </div>
+  <div class="chef-icon">👨‍🍳</div>
+</div>
+
+<!-- MARQUEE STRIP -->
+<div class="specials-strip">
+  <div class="specials-inner">
+    <span>🍖 Mutton Karahi</span><span class="dot">✦</span>
+    <span>🍛 Biryani</span><span class="dot">✦</span>
+    <span>🔥 Nihari</span><span class="dot">✦</span>
+    <span>🍗 Chicken Tikka</span><span class="dot">✦</span>
+    <span>🥩 Seekh Kebab</span><span class="dot">✦</span>
+    <span>🍲 Haleem</span><span class="dot">✦</span>
+    <span>🍖 Mutton Karahi</span><span class="dot">✦</span>
+    <span>🍛 Biryani</span><span class="dot">✦</span>
+    <span>🔥 Nihari</span><span class="dot">✦</span>
+    <span>🍗 Chicken Tikka</span><span class="dot">✦</span>
+    <span>🥩 Seekh Kebab</span><span class="dot">✦</span>
+    <span>🍲 Haleem</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('breakfast')" id="tab-breakfast"><span class="emoji">🌅</span>Breakfast</button>
+  <button class="tab-btn" onclick="showTab('lunch')" id="tab-lunch"><span class="emoji">☀️</span>Lunch</button>
+  <button class="tab-btn" onclick="showTab('dinner')" id="tab-dinner"><span class="emoji">🌙</span>Dinner</button>
+</div>
+
+<!-- BREAKFAST -->
+<div class="menu-section active" id="section-breakfast">
+  <div class="photos-row">
+    <div class="photo-box">🍳</div>
+    <div class="photo-box">🫓</div>
+    <div class="photo-box">🍛</div>
+    <div class="photo-box">☕</div>
+    <div class="photo-box">🥚</div>
+  </div>
+  <div class="menu-frame">
+    <div class="menu-inner" id="menu-breakfast"></div>
+  </div>
+  <button class="toggle-edit" id="editbtn-breakfast" onclick="toggleEdit('breakfast')">✏️ Edit Menu</button>
+  <div class="edit-panel" id="editor-breakfast" style="display:none">
+    <h3>✏️ Edit Breakfast Menu</h3>
+    <div class="desc-hint">✨ Type dish name → description auto-fills in English</div>
+    <div id="edit-rows-breakfast"></div>
+    <button class="btn-add" onclick="addRow('breakfast')">+ Add Item</button>
+    <button class="btn-save" onclick="saveMenu('breakfast')">💾 Save Menu</button>
+  </div>
+</div>
+
+<!-- LUNCH -->
+<div class="menu-section" id="section-lunch">
+  <div class="photos-row">
+    <div class="photo-box">🍖</div>
+    <div class="photo-box">🍛</div>
+    <div class="photo-box">🍗</div>
+    <div class="photo-box">🫓</div>
+    <div class="photo-box">🥘</div>
+  </div>
+  <div class="menu-frame">
+    <div class="menu-inner" id="menu-lunch"></div>
+  </div>
+  <button class="toggle-edit" id="editbtn-lunch" onclick="toggleEdit('lunch')">✏️ Edit Menu</button>
+  <div class="edit-panel" id="editor-lunch" style="display:none">
+    <h3>✏️ Edit Lunch Menu</h3>
+    <div class="desc-hint">✨ Type dish name → description auto-fills in English</div>
+    <div id="edit-rows-lunch"></div>
+    <button class="btn-add" onclick="addRow('lunch')">+ Add Item</button>
+    <button class="btn-save" onclick="saveMenu('lunch')">💾 Save Menu</button>
+  </div>
+</div>
+
+<!-- DINNER -->
+<div class="menu-section" id="section-dinner">
+  <div class="photos-row">
+    <div class="photo-box">🥩</div>
+    <div class="photo-box">🍲</div>
+    <div class="photo-box">🔥</div>
+    <div class="photo-box">🍛</div>
+    <div class="photo-box">🍮</div>
+  </div>
+  <div class="menu-frame">
+    <div class="menu-inner" id="menu-dinner"></div>
+  </div>
+  <button class="toggle-edit" id="editbtn-dinner" onclick="toggleEdit('dinner')">✏️ Edit Menu</button>
+  <div class="edit-panel" id="editor-dinner" style="display:none">
+    <h3>✏️ Edit Dinner Menu</h3>
+    <div class="desc-hint">✨ Type dish name → description auto-fills in English</div>
+    <div id="edit-rows-dinner"></div>
+    <button class="btn-add" onclick="addRow('dinner')">+ Add Item</button>
+    <button class="btn-save" onclick="saveMenu('dinner')">💾 Save Menu</button>
+  </div>
+</div>
+
+<div class="footer">
+  <strong>ZAIQA PAKISTANI RESTAURANT</strong><br>
+  Zaman Khan: 0550534136 &nbsp;|&nbsp; Fiaz Khan: 0578768605
+</div>
+
+</div><!-- end page-wrap -->
+
+<script>
+var defaultMenus = {
+  breakfast:[
+    {category:"🌅 Morning Specials",items:[
+      {name:"Anda Paratha",   price:8},
+      {name:"Halwa Puri",     price:10},
+      {name:"Channay",        price:8},
+      {name:"Aloo Bhujia",    price:7},
+      {name:"Doodh Pati Chai",price:5},
+      {name:"Lassi",          price:6}
+    ]}
+  ],
+  lunch:[
+    {category:"🍖 Karahi & Curries",items:[
+      {name:"Chicken Karahi", price:15},
+      {name:"Mutton Karahi",  price:30},
+      {name:"Beef Karahi",    price:25},
+      {name:"Chicken Curry",  price:12}
+    ]},
+    {category:"🍚 Rice Dishes",items:[
+      {name:"Chicken Biryani",price:15},
+      {name:"Mutton Biryani", price:25},
+      {name:"Pulao",          price:12}
+    ]},
+    {category:"🫓 Breads",items:[
+      {name:"Naan",    price:2},
+      {name:"Paratha", price:3},
+      {name:"Roti",    price:1}
+    ]}
+  ],
+  dinner:[
+    {category:"🔥 Grills & BBQ",items:[
+      {name:"Chicken Tikka",price:20},
+      {name:"Seekh Kebab",  price:15},
+      {name:"Mutton Chops", price:35},
+      {name:"Boti Kebab",   price:25}
+    ]},
+    {category:"🍲 Special Dishes",items:[
+      {name:"Nihari",      price:25},
+      {name:"Haleem",      price:15},
+      {name:"Paye",        price:20},
+      {name:"Daal Makhani",price:10}
+    ]},
+    {category:"🥤 Drinks & Desserts",items:[
+      {name:"Mango Lassi", price:8},
+      {name:"Chai",        price:5},
+      {name:"Kheer",       price:8},
+      {name:"Gulab Jamun", price:7}
+    ]}
+  ]
+};
+
+var menus;
+try { menus = JSON.parse(localStorage.getItem('zaiqaMenus')) || JSON.parse(JSON.stringify(defaultMenus)); }
+catch(e){ menus = JSON.parse(JSON.stringify(defaultMenus)); }
+
+function renderMenu(type){
+  var el=document.getElementById('menu-'+type);
+  var data=menus[type];
+  if(!data||data.every(function(c){return c.items.length===0;})){
+    el.innerHTML='<div class="no-items">No items yet. Tap Edit to add items.</div>'; return;
+  }
+  var html='';
+  data.forEach(function(cat){
+    if(!cat.items.length)return;
+    html+='<div class="cat-header"><h3>'+cat.category+'</h3></div>';
+    cat.items.forEach(function(item,i){
+      html+='<div class="item" style="animation-delay:'+(i*0.05)+'s">';
+      html+='<div class="item-name">'+item.name+'</div>';
+      html+='<div class="item-dots"></div>';
+      html+='<div class="item-price">'+item.price+' <span style="font-size:10px;font-weight:400">SAR</span></div>';
+      html+='</div>';
+    });
+  });
+  el.innerHTML=html;
+}
+
+function renderEditor(type){
+  var el=document.getElementById('edit-rows-'+type);
+  var html='';
+  menus[type].forEach(function(cat,ci){
+    html+='<div class="edit-cat-block">';
+    html+='<div class="cat-label">Category Name</div>';
+    html+='<input class="cat-name-input" type="text" value="'+cat.category+'" onchange="menus[\''+type+'\']['+ci+'].category=this.value">';
+    html+='<div class="cat-label" style="margin-top:6px">Items</div>';
+    cat.items.forEach(function(item,ii){
+      var uid=type+'_'+ci+'_'+ii;
+      html+='<div class="edit-row">';
+      html+='<div class="field-wrap"><input type="text" placeholder="Dish name" value="'+item.name+'" id="name_'+uid+'" onchange="menus[\''+type+'\']['+ci+'].items['+ii+'].name=this.value" onblur="autoDesc(\''+type+'\','+ci+','+ii+')"><div class="ai-spinner" id="spin_'+uid+'"></div><div class="ai-done" id="done_'+uid+'">✓</div></div>';
+      html+='<input type="number" placeholder="SAR" value="'+item.price+'" onchange="menus[\''+type+'\']['+ci+'].items['+ii+'].price=parseFloat(this.value)||0">';
+      html+='<button class="btn-del" onclick="deleteItem(\''+type+'\','+ci+','+ii+')">✕</button>';
+      html+='</div>';
+    });
+    html+='<button class="btn-add" onclick="addItemToCat(\''+type+'\','+ci+')">+ Add item here</button>';
+    html+='</div>';
+  });
+  html+='<button class="btn-add" style="margin-top:8px" onclick="addCategory(\''+type+'\')">+ Add New Category</button>';
+  el.innerHTML=html;
+}
+
+async function autoDesc(type,ci,ii){
+  var uid=type+'_'+ci+'_'+ii;
+  var nameEl=document.getElementById('name_'+uid);
+  var spinEl=document.getElementById('spin_'+uid);
+  var doneEl=document.getElementById('done_'+uid);
+  if(!nameEl)return;
+  var dishName=nameEl.value.trim();
+  if(!dishName)return;
+  // just store the name, no English desc column shown
+  menus[type][ci].items[ii].name=dishName;
+  // optionally get English translation for internal reference
+  spinEl.style.display='block';
+  try{
+    var resp=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:60,
+        system:'You are a Pakistani restaurant assistant. The user types a dish name in Roman Urdu/Pakistani. If it is not already in English, translate/explain it in English in max 4 words (e.g. "Anda Paratha" -> "Egg Flatbread", "Doodh Pati" -> "Milk Tea", "Halwa Puri" -> "Sweet Semolina Bread"). If already English just confirm with same words. Respond ONLY with the English name/translation, nothing else.',
+        messages:[{role:'user',content:dishName}]
+      })
+    });
+    var data=await resp.json();
+    var eng=(data.content&&data.content[0]&&data.content[0].text)?data.content[0].text.trim():'';
+    if(eng && eng.toLowerCase()!==dishName.toLowerCase()){
+      // show as tooltip / sub-label in editor
+      var nameInput=document.getElementById('name_'+uid);
+      if(nameInput) nameInput.title='English: '+eng;
+      doneEl.textContent='✓ '+eng;
+      doneEl.style.display='block';
+      setTimeout(function(){doneEl.style.display='none';},3000);
+    }
+  }catch(e){}
+  finally{spinEl.style.display='none';}
+}
+
+function deleteItem(t,ci,ii){menus[t][ci].items.splice(ii,1);renderEditor(t);}
+function addItemToCat(t,ci){menus[t][ci].items.push({name:'',price:0});renderEditor(t);}
+function addRow(t){addItemToCat(t,0);}
+function addCategory(t){menus[t].push({category:'🍽️ New Category',items:[]});renderEditor(t);}
+function saveMenu(t){
+  try{localStorage.setItem('zaiqaMenus',JSON.stringify(menus));}catch(e){}
+  renderMenu(t);
+  alert('✅ Menu saved!');
+}
+
+function showTab(type){
+  document.querySelectorAll('.menu-section').forEach(function(s){s.classList.remove('active');});
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+  document.getElementById('section-'+type).classList.add('active');
+  document.getElementById('tab-'+type).classList.add('active');
+}
+
+function toggleEdit(type){
+  var panel=document.getElementById('editor-'+type);
+  var btn=document.getElementById('editbtn-'+type);
+  var open=panel.style.display==='none';
+  panel.style.display=open?'block':'none';
+  btn.classList.toggle('on',open);
+  btn.textContent=open?'✖ Close Editor':'✏️ Edit Menu';
+  if(open)renderEditor(type);
+}
+
+['breakfast','lunch','dinner'].forEach(renderMenu);
+</script>
+</body>
+</html>
